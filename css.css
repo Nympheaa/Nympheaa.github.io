@@ -39,7 +39,7 @@ body {
 }
 
 body {
-    background-image: url("/Site\ 13-12/image/ohmnanon.png");
+    background-image: url("/ohmnanon.png");
     font-family: Nunito, system-ui, sans-serif;
     min-height: 100vh;
     display: flex;
