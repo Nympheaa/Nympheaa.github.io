@@ -1,0 +1,275 @@
+:root {
+    --bg: #fff3e8;
+    --ink: #33202b;
+    --panel: #ffffff;
+    --line: #efd6c8;
+    --card: #c2185b;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #1b1320;
+        --ink: #f7ebf1;
+        --panel: #2a1d31;
+        --line: #46344f;
+        color-scheme: dark
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #1b1320;
+    --ink: #f7ebf1;
+    --panel: #2a1d31;
+    --line: #46344f;
+    color-scheme: dark
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    overflow-x: hidden
+}
+
+body {
+    background-image: url("/Site\ 13-12/image/ohmnanon.png");
+    font-family: Nunito, system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px
+}
+
+h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 8px 0 18px;
+    text-align: center
+}
+
+.stage {
+    width: min(92vw, 440px);
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+button:focus-visible {
+    outline: 3px solid var(--card);
+    outline-offset: 3px
+}
+
+.card {
+    display: none;
+    width: 100%
+}
+
+.card.show {
+    display: block;
+    animation: pop .45s cubic-bezier(.2, 1.3, .4, 1)
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.7) rotate(-4deg);
+        opacity: 0
+    }
+
+    to {
+        transform: none;
+        opacity: 1
+    }
+}
+
+.book {
+    position: relative;
+    perspective: 1600px;
+    aspect-ratio: 5/7;
+    width: 100%
+}
+
+.inside {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px 16px 16px 6px;
+    background: #fffaf2;
+    color: #33202b;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+    padding: 14px
+}
+
+.frame {
+    height: 100%;
+    border: 2px solid var(--card);
+    border-radius: 4px 10px 10px 4px;
+    outline: 1px solid var(--card);
+    outline-offset: -8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8% 9%;
+    gap: 12px
+}
+
+.frame .em {
+    font-size: 4.2rem;
+    line-height: 1
+}
+
+.frame h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    margin: 0;
+    color: var(--card)
+}
+
+.frame p {
+    margin: 0;
+    font-size: clamp(1.1rem, 4.6vw, 1.35rem);
+    line-height: 1.5;
+    max-width: 24ch;
+    white-space: pre-line
+}
+
+.frame .sig {
+    font-family: Fraunces, Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-top: 8px;
+    color: var(--card)
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    border: 0;
+    border-radius: 6px 16px 16px 6px;
+    background: var(--card);
+    color: #fff;
+    font: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    cursor: pointer;
+    transform-origin: left center;
+    transition: transform 1.2s cubic-bezier(.5, 0, .2, 1), opacity .4s .8s;
+    box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .2), 0 18px 40px rgba(0, 0, 0, .28)
+}
+
+.cover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: rgba(0, 0, 0, .18)
+}
+
+.cover .big {
+    font-size: 5.5rem;
+    line-height: 1
+}
+
+.cover h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+    margin: 0
+}
+
+.cover small {
+    opacity: .9;
+    font-size: 1rem
+}
+
+.book.open .cover {
+    transform: rotateY(-125deg);
+    opacity: 0;
+    pointer-events: none
+}
+
+.after {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s .8s
+}
+
+.card.opened .after {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap
+}
+
+button.btn {
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid var(--card);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 9px 18px;
+    cursor: pointer
+}
+
+button.btn.main {
+    background: var(--card);
+    color: #fff
+}
+
+.bit {
+    position: fixed;
+    top: -20px;
+    font-size: 1.6rem;
+    pointer-events: none;
+    animation: fall 2.6s linear forwards;
+    z-index: 9
+}
+
+.frame .photo{
+  width:75%;
+  max-height:45%;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(540deg)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .card.show,
+    .bit {
+        animation: none
+    }
+
+    .cover {
+        transition: none
+    }
+}
