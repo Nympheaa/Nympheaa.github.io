@@ -1,37 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Ma carte de vœux</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Nunito:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/css.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon calendrier de surprises</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/calendrier.css">
 </head>
-
 <body>
-    <h1>OUVRE OUVRE OUVRE</h1>
+<h1>Mon calendrier de surprises</h1>
+<p class="sub">Choisis une case pour découvrir ce qu’elle cache</p>
 
-    <div class="stage">
-        <div class="card show" id="card">
-            <div class="book" id="book">
-                <div class="inside">
-                    <div class="frame" id="msg"></div>
-                </div>
-                <button class="cover" id="cover" aria-label="Ouvrir la carte"></button>
-            </div>
-            <div class="after">
-                <div class="bar">
-                    <button class="btn main" id="again">Refermer</button>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="calendar" id="calendar"></div>
 
-
-    <script src="/js.js"></script>
+<script src="js/calendrier.js"></script>
 </body>
-
 </html>
