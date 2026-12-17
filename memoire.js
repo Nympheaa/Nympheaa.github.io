@@ -1,26 +1,26 @@
 // Les images des cartes : mets-les dans le dossier image/memoire/
 // Une ligne = une image (donc une paire). Il en faut 20 pour le niveau Difficile. Change les noms comme tu veux.
 var IMAGES = [
-  "image/Ajjj.jpg",
-  "image/beomgyu.jpg",
-  "image/est.jpg",
-  "image/fuck.jpg",
-  "image/geminifourth.jpg",
-  "image/kai.jpg",
-  "image/keeho.jpg",
-  "image/keeho2.jpg",
-  "image/Lego.jpg",
-  "image/Lita.jpg",
-  "image/Louis.jpg",
-  "image/Marry.jpg",
-  "image/martin.jpg",
-  "image/NutHong.jpg",
-  "image/OhmNanon.jpg",
-  "image/Paul.jpg",
-  "image/sonkran.jpg",
-  "image/tae.jpg",
-  "image/tui.jpg",
-  "image/wiliam.jpg"
+  "Ajjj.jpg",
+  "beomgyu.jpg",
+  "est.jpg",
+  "fuck.jpg",
+  "geminifourth.jpg",
+  "kai.jpg",
+  "keeho.jpg",
+  "keeho2.jpg",
+  "Lego.jpg",
+  "Lita.jpg",
+  "Louis.jpg",
+  "Marry.jpg",
+  "martin.jpg",
+  "NutHong.jpg",
+  "OhmNanon.jpg",
+  "Paul.jpg",
+  "sonkran.jpg",
+  "tae.jpg",
+  "tui.jpg",
+  "wiliam.jpg"
 ];
 
 var LEVELS = {
