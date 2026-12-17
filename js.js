@@ -1,6 +1,6 @@
 var S = {
   color: "#28273c",
-  img: "image/ohmnu.png",
+  img: "ohmnu.png",
   to: "",
   txt: "Tenez je vous offre un peu de mon ohm mais rendez le moi !!",
   from: "Avec tout mon amour, Nanon"
