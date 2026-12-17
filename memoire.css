@@ -1,0 +1,244 @@
+:root {
+    --bg: #fff3e8;
+    --ink: #33202b;
+    --panel: #ffffff;
+    --line: #efd6c8;
+    --card: #28273c;
+    --ok: #2e7d32;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root {
+        --bg: #1b1320;
+        --ink: #f7ebf1;
+        --panel: #2a1d31;
+        --line: #46344f;
+        --card: #5b59a0;
+        --ok: #66bb6a;
+        color-scheme: dark
+    }
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    overflow-x: hidden
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Nunito, system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px
+}
+
+h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin: 8px 0 14px;
+    text-align: center
+}
+
+.back-link {
+    align-self: flex-start;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none
+}
+
+.back-link:hover {
+    text-decoration: underline
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--card);
+    outline-offset: 3px
+}
+
+.btn {
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid var(--card);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer
+}
+
+.btn.main {
+    background: var(--card);
+    color: #fff;
+    margin-top: 22px
+}
+
+.btn[aria-pressed="true"] {
+    background: var(--card);
+    color: #fff
+}
+
+.levels {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 14px
+}
+
+.stats {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 1.05rem
+}
+
+.grid {
+    display: grid;
+    gap: 10px;
+    width: min(96vw, var(--w, 460px));
+    grid-template-columns: repeat(var(--cols, 4), 1fr)
+}
+
+.tile {
+    aspect-ratio: 1;
+    perspective: 700px;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer
+}
+
+.inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .45s
+}
+
+.tile.flip .inner {
+    transform: rotateY(180deg)
+}
+
+.front,
+.back {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .2)
+}
+
+.front {
+    background: var(--card);
+    color: rgba(255, 255, 255, .85);
+    font-family: Fraunces, Georgia, serif;
+    font-size: calc(var(--tile, 70px)*.4);
+    box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .18), 0 4px 10px rgba(0, 0, 0, .2)
+}
+
+.back {
+    background: var(--panel);
+    border: 2px solid var(--line);
+    transform: rotateY(180deg);
+    font-size: clamp(1.8rem, 9vw, 2.8rem)
+}
+
+.tile.matched .back {
+    border-color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 18%, var(--panel))
+}
+
+.win {
+    text-align: center;
+    margin-top: 20px;
+    background: var(--panel);
+    border: 2px solid var(--ok);
+    border-radius: 14px;
+    padding: 14px 22px;
+    animation: pop .4s cubic-bezier(.2, 1.3, .4, 1)
+}
+
+.win[hidden] {
+    display: none
+}
+
+.win h2 {
+    font-family: Fraunces, Georgia, serif;
+    margin: 0 0 6px
+}
+
+.win p {
+    margin: 0
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.8);
+        opacity: 0
+    }
+
+    to {
+        transform: none;
+        opacity: 1
+    }
+}
+
+.bit {
+    position: fixed;
+    top: -20px;
+    font-size: 1.6rem;
+    pointer-events: none;
+    animation: fall 2.6s linear forwards;
+    z-index: 9
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(540deg)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .inner {
+        transition: none
+    }
+
+    .win,
+    .bit {
+        animation: none
+    }
+}
+
+/* Images sur les cartes */
+.back {
+    overflow: hidden;
+    padding: 0
+}
+
+.back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+}
