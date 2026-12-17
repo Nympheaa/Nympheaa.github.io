@@ -32,7 +32,7 @@ body {
 }
 
 body {
-    background: url("/image/photofille.png") center / cover fixed no-repeat;
+    background: url("image/photofille.png") center / cover fixed no-repeat;
     color: var(--ink);
     font-family: Nunito, system-ui, sans-serif;
     min-height: 100vh;
