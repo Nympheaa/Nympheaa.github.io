@@ -39,7 +39,7 @@ body {
 }
 
 body {
-    background-image: url("/ohmnanon.png");
+    background: #1b1320 url("../image/ohmnanon.png") center / cover fixed no-repeat;
     font-family: Nunito, system-ui, sans-serif;
     min-height: 100vh;
     display: flex;
@@ -272,4 +272,29 @@ button.btn.main {
     .cover {
         transition: none
     }
+}
+
+/* Voile sombre sur le fond pour que le texte reste lisible */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 25, .55);
+    z-index: -1
+}
+
+h1,
+.back-link {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .5)
+}
+
+.back-link {
+    align-self: flex-start;
+    font-weight: 700;
+    text-decoration: none
+}
+
+.back-link:hover {
+    text-decoration: underline
 }
