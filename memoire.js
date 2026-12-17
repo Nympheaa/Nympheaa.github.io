@@ -1,7 +1,7 @@
 // Les images des cartes : mets-les dans le dossier image/memoire/
 // Une ligne = une image (donc une paire). Il en faut 20 pour le niveau Difficile. Change les noms comme tu veux.
 var IMAGES = [
-  "image/Ajjj.jpg",
+  "image/ajjj.jpg",
   "image/beomgyu.jpg",
   "image/est.jpg",
   "image/fuck.jpg",
@@ -10,12 +10,12 @@ var IMAGES = [
   "image/keeho.jpg",
   "image/keeho2.jpg",
   "image/lego.jpg",
-  "image/Lita.jpg",
-  "image/Louis.jpg",
-  "image/Marry.jpg",
+  "image/lita.jpg",
+  "image/louis.jpg",
+  "image/marry.jpg",
   "image/martin.jpg",
-  "image/NutHong.jpg",
-  "image/OhmNanon.jpg",
+  "image/nuthong.jpg",
+  "image/ohmnanon.jpg",
   "image/Paul.jpg",
   "image/sonkran.jpg",
   "image/tae.jpg",
