@@ -9,7 +9,7 @@ var IMAGES = [
   "image/kai.jpg",
   "image/keeho.jpg",
   "image/keeho2.jpg",
-  "image/Lego.jpg",
+  "image/lego.jpg",
   "image/Lita.jpg",
   "image/Louis.jpg",
   "image/Marry.jpg",
